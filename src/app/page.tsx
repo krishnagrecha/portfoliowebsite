@@ -6,6 +6,7 @@ import { ProcessSection } from '@/components/process-section';
 import { TestimonialsSection } from '@/components/testimonials-section';
 import { FaqSection } from '@/components/faq-section';
 import { Footer } from '@/components/footer';
+import { ContactSection } from '@/components/contact-section';
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         <PortfolioSection />
         <ProcessSection />
         <TestimonialsSection />
+        <ContactSection />
         <FaqSection />
       </main>
       <Footer />

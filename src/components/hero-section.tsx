@@ -17,7 +17,7 @@ export function HeroSection() {
               <Link href="#portfolio">View My Work</Link>
             </Button>
             <Button asChild variant="secondary" size="lg">
-              <Link href="#faq">Contact Me</Link>
+              <Link href="#contact">Contact Me</Link>
             </Button>
           </div>
         </div>
