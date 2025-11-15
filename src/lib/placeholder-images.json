@@ -3,7 +3,7 @@
     {
       "id": "hero-profile",
       "description": "A portrait of Krish Nagrecha",
-      "imageUrl": "/Latest pic.jpeg",
+      "imageUrl": "/Latest%20pic.jpeg",
       "imageHint": "man portrait"
     },
     {
