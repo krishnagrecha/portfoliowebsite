@@ -121,6 +121,37 @@
         "question",
         "answer"
       ]
+    },
+    "Contact": {
+      "title": "Contact",
+      "type": "object",
+      "description": "Represents a contact form submission.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the person submitting the form."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email of the person submitting the form.",
+          "format": "email"
+        },
+        "message": {
+          "type": "string",
+          "description": "The message from the contact form."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "The timestamp of when the contact form was submitted",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "message",
+        "createdAt"
+      ]
     }
   },
   "auth": {
@@ -191,6 +222,22 @@
             {
               "name": "faqId",
               "description": "Unique identifier for the FAQ."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/contacts/{contactId}",
+        "definition": {
+          "entityName": "Contact",
+          "schema": {
+            "$ref": "#/backend/entities/Contact"
+          },
+          "description": "Stores contact form submissions.",
+          "params": [
+            {
+              "name": "contactId",
+              "description": "Unique identifier for the contact submission."
             }
           ]
         }

@@ -3,23 +3,27 @@
  *
  * Core Philosophy:
  * This ruleset provides public read access to all data (services, projects, testimonials, FAQs)
- * and restricts all write access. This is suitable for a portfolio where the content is
+ * and restricts all write access, except for the 'contacts' collection, which can be written to by anyone.
+ * This is suitable for a portfolio where the content is
  * intended to be publicly viewable but only modifiable through administrative channels
- * (which are not handled by these rules).
+ * (which are not handled by these rules), while allowing users to submit contact forms.
  *
  * Data Structure:
- * The Firestore database consists of four top-level collections:
+ * The Firestore database consists of five top-level collections:
  * - /services/{serviceId}
  * - /projects/{projectId}
  * - /testimonials/{testimonialId}
  * - /faqs/{faqId}
+ * - /contacts/{contactId}
  * Each collection contains documents representing the corresponding entity.
  *
  * Key Security Decisions:
  * - Public Read Access: All `get` and `list` operations are allowed for all users, including
- *   unauthenticated users. This makes the portfolio content freely accessible.
- * - Write Access Denied: All `create`, `update`, and `delete` operations are explicitly denied.
- *   This prevents unauthorized modification of the portfolio content.
+ *   unauthenticated users for public content.
+ * - Write Access Denied: All `create`, `update`, and `delete` operations are explicitly denied for public content collections.
+ * - Public Write Access for Contacts: The `contacts` collection allows anyone to `create` documents,
+ *   enabling the contact form to work for all visitors. Reading, updating, or deleting contact
+ *   submissions is denied to prevent public access to submitted data.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -71,6 +75,18 @@ service cloud.firestore {
     match /faqs/{faqId} {
       allow get, list: if true;
       allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Allows anyone to submit a contact form, but restricts read/update/delete access.
+     * @path /contacts/{contactId}
+     * @allow (create) Any user can create a new contact submission.
+     * @deny (get, list, update, delete) No user can read, update, or delete contact submissions.
+     * @principle Enables the public contact form while protecting submitted data.
+     */
+    match /contacts/{contactId} {
+      allow create: if true;
+      allow get, list, update, delete: if false;
     }
   }
 }

@@ -8,6 +8,9 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { useFirestore } from '@/firebase';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { collection } from 'firebase/firestore';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -23,6 +26,7 @@ const formSchema = z.object({
 
 export function ContactSection() {
   const { toast } = useToast();
+  const firestore = useFirestore();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -34,7 +38,21 @@ export function ContactSection() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    if (!firestore) {
+      toast({
+        variant: 'destructive',
+        title: 'Uh oh! Something went wrong.',
+        description: 'Could not connect to the database. Please try again later.',
+      });
+      return;
+    }
+    
+    const contactsCollection = collection(firestore, 'contacts');
+    addDocumentNonBlocking(contactsCollection, {
+      ...values,
+      createdAt: new Date(),
+    });
+
     toast({
       title: 'Message Sent!',
       description: 'Thanks for reaching out. I will get back to you shortly.',
