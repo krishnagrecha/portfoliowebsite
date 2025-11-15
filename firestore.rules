@@ -1,0 +1,76 @@
+/**
+ * @fileOverview Firestore Security Rules for Krish Nagrecha's portfolio application.
+ *
+ * Core Philosophy:
+ * This ruleset provides public read access to all data (services, projects, testimonials, FAQs)
+ * and restricts all write access. This is suitable for a portfolio where the content is
+ * intended to be publicly viewable but only modifiable through administrative channels
+ * (which are not handled by these rules).
+ *
+ * Data Structure:
+ * The Firestore database consists of four top-level collections:
+ * - /services/{serviceId}
+ * - /projects/{projectId}
+ * - /testimonials/{testimonialId}
+ * - /faqs/{faqId}
+ * Each collection contains documents representing the corresponding entity.
+ *
+ * Key Security Decisions:
+ * - Public Read Access: All `get` and `list` operations are allowed for all users, including
+ *   unauthenticated users. This makes the portfolio content freely accessible.
+ * - Write Access Denied: All `create`, `update`, and `delete` operations are explicitly denied.
+ *   This prevents unauthorized modification of the portfolio content.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Grants public read access to services and restricts all write access.
+     * @path /services/{serviceId}
+     * @allow (get, list) Any user (authenticated or unauthenticated) can read service data.
+     * @deny (create, update, delete) No user can create, update, or delete service data.
+     * @principle Allows public read-only access to service information.
+     */
+    match /services/{serviceId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Grants public read access to projects and restricts all write access.
+     * @path /projects/{projectId}
+     * @allow (get, list) Any user (authenticated or unauthenticated) can read project data.
+     * @deny (create, update, delete) No user can create, update, or delete project data.
+     * @principle Allows public read-only access to project information.
+     */
+    match /projects/{projectId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Grants public read access to testimonials and restricts all write access.
+     * @path /testimonials/{testimonialId}
+     * @allow (get, list) Any user (authenticated or unauthenticated) can read testimonial data.
+     * @deny (create, update, delete) No user can create, update, or delete testimonial data.
+     * @principle Allows public read-only access to testimonial information.
+     */
+    match /testimonials/{testimonialId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Grants public read access to FAQs and restricts all write access.
+     * @path /faqs/{faqId}
+     * @allow (get, list) Any user (authenticated or unauthenticated) can read FAQ data.
+     * @deny (create, update, delete) No user can create, update, or delete FAQ data.
+     * @principle Allows public read-only access to FAQ information.
+     */
+    match /faqs/{faqId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+  }
+}

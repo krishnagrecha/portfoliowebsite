@@ -1,0 +1,201 @@
+{
+  "entities": {
+    "Service": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Service",
+      "type": "object",
+      "description": "Represents a service offered by Krish Nagrecha.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the service."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the service."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the service."
+        },
+        "icon": {
+          "type": "string",
+          "description": "Icon associated with the service (e.g., Font Awesome class).",
+          "format": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "icon"
+      ]
+    },
+    "Project": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Project",
+      "type": "object",
+      "description": "Represents a project in Krish Nagrecha's portfolio.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the project."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the project."
+        },
+        "description": {
+          "type": "string",
+          "description": "Brief description of the project."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to the project's image.",
+          "format": "uri"
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the project (e.g., 'Web Development', 'UI/UX Design')."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "imageUrl",
+        "category"
+      ]
+    },
+    "Testimonial": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Testimonial",
+      "type": "object",
+      "description": "Represents a client testimonial.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the testimonial."
+        },
+        "author": {
+          "type": "string",
+          "description": "Name of the testimonial author."
+        },
+        "text": {
+          "type": "string",
+          "description": "Text of the testimonial."
+        },
+        "authorTitle": {
+          "type": "string",
+          "description": "Title of the author of the testimonial."
+        }
+      },
+      "required": [
+        "id",
+        "author",
+        "text",
+        "authorTitle"
+      ]
+    },
+    "Faq": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Faq",
+      "type": "object",
+      "description": "Represents a frequently asked question and its answer.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the FAQ."
+        },
+        "question": {
+          "type": "string",
+          "description": "The question asked."
+        },
+        "answer": {
+          "type": "string",
+          "description": "The answer to the question."
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "answer"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/services/{serviceId}",
+        "definition": {
+          "entityName": "Service",
+          "schema": {
+            "$ref": "#/backend/entities/Service"
+          },
+          "description": "Stores services offered.  No denormalized fields required as access is public.",
+          "params": [
+            {
+              "name": "serviceId",
+              "description": "Unique identifier for the service."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/projects/{projectId}",
+        "definition": {
+          "entityName": "Project",
+          "schema": {
+            "$ref": "#/backend/entities/Project"
+          },
+          "description": "Stores project data.  No denormalized fields required as access is public.",
+          "params": [
+            {
+              "name": "projectId",
+              "description": "Unique identifier for the project."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/testimonials/{testimonialId}",
+        "definition": {
+          "entityName": "Testimonial",
+          "schema": {
+            "$ref": "#/backend/entities/Testimonial"
+          },
+          "description": "Stores client testimonials.  No denormalized fields required as access is public.",
+          "params": [
+            {
+              "name": "testimonialId",
+              "description": "Unique identifier for the testimonial."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/faqs/{faqId}",
+        "definition": {
+          "entityName": "Faq",
+          "schema": {
+            "$ref": "#/backend/entities/Faq"
+          },
+          "description": "Stores frequently asked questions and answers.  No denormalized fields required as access is public.",
+          "params": [
+            {
+              "name": "faqId",
+              "description": "Unique identifier for the FAQ."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to store data related to Krish Nagrecha's portfolio, including services, projects, testimonials, and FAQs. The structure uses root-level collections for each entity type, ensuring a flat hierarchy and simplifying security rules. This approach avoids complex authorization logic and enables efficient data retrieval.\n\n**Authorization Independence:** Since there are no complex relationships or ownership requirements, authorization independence is inherently maintained. All collections are treated as public read-only, so authorization is handled at the application level, if needed.\n\n**QAPs (Rules are not Filters):** The structure facilitates secure list operations by using separate collections for each entity. This ensures that listing documents in a collection always returns a homogeneous set of documents with the same access requirements (public read). Since all the collections are expected to have public read access, no extra security rules are required for listing."
+  }
+}
